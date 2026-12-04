@@ -19,6 +19,7 @@ const defaultFilter = (cat, q) => ({
 
 export default function Katalog() {
   const [params] = useSearchParams();
+  const [showFilter, setShowFilter] = useState(false);
   const cat = params.get('cat');
   const q = params.get('q');
 
@@ -87,7 +88,7 @@ export default function Katalog() {
       </section>
 
       <div className="wrap kat-g">
-        <aside className="card filter">
+        <aside className={`card filter${showFilter ? ' open' : ''}`}>
           <div className="fh">
             <h3>Filter</h3>
             <button type="button" className="link" onClick={reset}>Atur ulang</button>
@@ -130,6 +131,9 @@ export default function Katalog() {
         </aside>
 
         <div>
+          <button type="button" className="mob-filter-btn" onClick={() => setShowFilter((v) => !v)} aria-expanded={showFilter}>
+            <Icon name="sparkle" size={18} /> {showFilter ? 'Tutup filter' : 'Filter produk'}
+          </button>
           <div className="kat-top">
             <div className="l">
               <span>Menampilkan {items.length} dari {list.length} produk</span>
